@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELLE 2208 — Practice Submission (Meetings 13–14)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2A4A;
+    --navy-2:#24365E;
+    --navy-3:#2E4372;
+    --gold:#C99A3F;
+    --gold-deep:#9C7526;
+    --gold-light:#F3E4C0;
+    --paper:#F6F2E8;
+    --card:#FFFDF7;
+    --ink:#23262B;
+    --ink-soft:#5B5F68;
+    --line:#CDBF9E;
+    --green:#3F7A5C;
+    --green-light:#E4EFE7;
+    --red:#B23A34;
+    --red-light:#FBEAE8;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      linear-gradient(var(--paper), var(--paper)),
+      repeating-linear-gradient(0deg, rgba(27,42,74,0.045) 0, rgba(27,42,74,0.045) 1px, transparent 1px, transparent 28px),
+      repeating-linear-gradient(90deg, rgba(27,42,74,0.045) 0, rgba(27,42,74,0.045) 1px, transparent 1px, transparent 28px);
+    font-family:'Source Sans 3', sans-serif;
+    color:var(--ink);
+    padding-bottom:110px;
+    min-height:100vh;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:28px 20px 40px;}
+
+  /* ---------- header ---------- */
+  .masthead{
+    background:var(--navy);
+    color:#fff;
+    border-radius:var(--radius);
+    padding:26px 28px;
+    position:relative;
+    overflow:hidden;
+    margin-bottom:22px;
+  }
+  .masthead::before, .masthead::after{
+    content:"";
+    position:absolute;
+    width:16px;height:16px;
+    border:2px solid var(--gold);
+    top:10px;
+  }
+  .masthead::before{ left:10px; border-right:none; border-bottom:none; }
+  .masthead::after{ right:10px; border-left:none; border-bottom:none; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    margin:0 0 8px;
+  }
+  .masthead h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:26px;
+    margin:0 0 6px;
+    font-weight:700;
+  }
+  .masthead p{
+    margin:0;
+    font-size:14.5px;
+    color:#D9E0EE;
+    max-width:60ch;
+    line-height:1.5;
+  }
+
+  /* ---------- setup banner ---------- */
+  .setup-banner{
+    display:none;
+    background:var(--red-light);
+    border:1.5px dashed var(--red);
+    color:#7A2620;
+    border-radius:var(--radius);
+    padding:14px 18px;
+    font-size:13.5px;
+    margin-bottom:20px;
+    font-family:'IBM Plex Mono', monospace;
+    line-height:1.6;
+  }
+  .setup-banner.show{display:block;}
+  .setup-banner b{color:var(--red);}
+
+  .info-note{
+    background:var(--green-light);
+    border:1px solid var(--green);
+    color:#234A36;
+    border-radius:var(--radius);
+    padding:13px 18px;
+    font-size:13.5px;
+    margin-bottom:20px;
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    line-height:1.55;
+  }
+  .info-note .icon{font-size:16px;flex-shrink:0;line-height:1.4;}
+  .info-note b{color:var(--green);}
+
+  /* ---------- student info card ---------- */
+  .info-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    margin-bottom:22px;
+  }
+  .info-card h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:16px;
+    margin:0 0 14px;
+    color:var(--navy);
+    display:flex;align-items:center;gap:8px;
+  }
+  .info-card h2 .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    background:var(--navy);
+    color:#fff;
+    padding:2px 7px;
+    border-radius:4px;
+    letter-spacing:.06em;
+  }
+  .info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  @media(max-width:640px){ .info-grid{grid-template-columns:1fr;} }
+  .field{display:flex;flex-direction:column;gap:5px;}
+  .field label{font-size:12.5px;font-weight:600;color:var(--navy-2);}
+  .field input[type=text], .field input[type=email], .field textarea, .field select{
+    font-family:'Source Sans 3', sans-serif;
+    font-size:14.5px;
+    padding:9px 10px;
+    border:1px solid #C9C2AE;
+    border-radius:7px;
+    background:#fff;
+    color:var(--ink);
+    resize:vertical;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus{
+    outline:2px solid var(--gold);
+    outline-offset:1px;
+    border-color:var(--gold);
+  }
+  .group-row{grid-column:1/-1;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+  .chip{
+    background:var(--gold-light);
+    border:1px solid var(--gold);
+    color:#5B430E;
+    font-size:13px;
+    padding:5px 10px;
+    border-radius:20px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .chip button{
+    background:none;border:none;cursor:pointer;color:#8A6417;font-weight:700;font-size:13px;line-height:1;padding:0;
+  }
+  .add-member-row{display:flex;gap:8px;margin-top:8px;}
+  .add-member-row input{flex:1;}
+  .btn-mini{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    border-radius:7px;
+    padding:0 14px;
+    cursor:pointer;
+  }
+  .btn-mini:hover{background:var(--navy-3);}
+
+  /* ---------- tabs ---------- */
+  .tabbar{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+  }
+  .tab{
+    flex:1;
+    background:#EFE7D2;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px 16px;
+    cursor:pointer;
+    text-align:left;
+    font-family:'Space Grotesk', sans-serif;
+  }
+  .tab.active{
+    background:var(--navy);
+    border-color:var(--navy);
+    color:#fff;
+  }
+  .tab .tab-title{font-weight:700;font-size:15px;}
+  .tab .tab-sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    opacity:.8;
+    margin-top:3px;
+  }
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  /* ---------- step card ---------- */
+  .step{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:18px;
+    position:relative;
+    overflow:hidden;
+  }
+  .step::before, .step::after{
+    content:"";
+    position:absolute;
+    width:12px;height:12px;
+    border:2px solid var(--gold);
+    z-index:2;
+  }
+  .step::before{ left:6px; bottom:6px; border-top:none; border-right:none; }
+  .step::after{ right:6px; bottom:6px; border-top:none; border-left:none; }
+  .step-head{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:var(--navy);
+    color:#fff;
+    padding:11px 16px;
+  }
+  .step-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    background:var(--gold);
+    color:var(--navy);
+    font-weight:700;
+    padding:4px 9px;
+    border-radius:5px;
+    letter-spacing:.04em;
+    flex-shrink:0;
+  }
+  .step-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:15.5px;
+    flex:1;
+  }
+  .step-time{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    background:rgba(255,255,255,.14);
+    padding:4px 9px;
+    border-radius:5px;
+  }
+  .step-graded{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    background:var(--gold);
+    color:var(--navy);
+    padding:3px 8px;
+    border-radius:5px;
+    font-weight:700;
+    letter-spacing:.04em;
+  }
+  .step-body{padding:16px 18px 20px;}
+  .step-intro{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+    line-height:1.5;
+  }
+  .q{margin-bottom:14px;}
+  .q label{
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    color:var(--ink);
+    margin-bottom:6px;
+    line-height:1.45;
+  }
+  .q input[type=text], .q textarea, .q select{
+    width:100%;
+    font-family:'Source Sans 3', sans-serif;
+    font-size:14.5px;
+    padding:9px 11px;
+    border:1px solid #C9C2AE;
+    border-radius:7px;
+    background:#fff;
+    color:var(--ink);
+  }
+  .q textarea{min-height:64px;resize:vertical;}
+  .q input:focus, .q textarea:focus, .q select:focus{
+    outline:2px solid var(--gold);
+    outline-offset:1px;
+    border-color:var(--gold);
+  }
+  .q.checkbox-row{
+    display:flex;align-items:flex-start;gap:10px;
+  }
+  .q.checkbox-row input{margin-top:3px;width:17px;height:17px;flex-shrink:0;accent-color:var(--green);}
+  .q.checkbox-row label{margin:0;font-weight:500;font-size:14px;}
+
+  /* ---------- bottom action bar ---------- */
+  .actionbar{
+    position:fixed;
+    left:0;right:0;bottom:0;
+    background:var(--navy);
+    color:#fff;
+    padding:12px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+    box-shadow:0 -6px 18px rgba(0,0,0,.18);
+    z-index:50;
+  }
+  .actionbar-inner{
+    max-width:880px;width:100%;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    flex-wrap:wrap;
+  }
+  .save-status{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:#C9D3E6;
+    display:flex;align-items:center;gap:7px;
+  }
+  .save-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);}
+  .submit-btn{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    background:var(--gold);
+    color:var(--navy);
+    border:none;
+    padding:12px 26px;
+    border-radius:8px;
+    cursor:pointer;
+  }
+  .submit-btn:hover{background:#DBAE53;}
+  .submit-btn:disabled{opacity:.55;cursor:not-allowed;}
+  .pending-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--gold-light);
+  }
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;
+    top:20px;left:50%;
+    transform:translateX(-50%) translateY(-10px);
+    background:var(--green);
+    color:#fff;
+    padding:13px 22px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:600;
+    box-shadow:0 8px 22px rgba(0,0,0,.2);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    z-index:100;
+    font-family:'Space Grotesk', sans-serif;
+  }
+  .toast.error{background:var(--red);}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="masthead">
+    <p class="eyebrow">ELLE 2208 · Foundation of Academic Writing</p>
+    <h1>Practice Submission — Meetings 13–14</h1>
+    <p>Fill in your work for each practice as you move through the Independent Study Guide. Your answers save automatically on this device, and everything is sent to your lecturer's spreadsheet when you press Submit at the end.</p>
+  </div>
+
+  <div id="setupBanner" class="setup-banner">
+    ⚠ <b>Setup needed:</b> CONFIG.SCRIPT_URL in this file is still the placeholder value.
+    Deploy Code.gs as a Web App in Apps Script and paste the deployment URL near the top
+    of this HTML file — submissions can't reach the spreadsheet until that's done.
+  </div>
+
+  <div class="info-note">
+    <span class="icon">🕒</span>
+    <span><b>Please note:</b> submitting here does not mean instant grading. Your lecturer will check every submission manually against the spreadsheet after class — so make sure your answers are complete and clearly written before you press Submit.</span>
+  </div>
+
+  <div class="info-card">
+    <h2><span class="tag">01</span> Your Information</h2>
+    <div class="info-grid">
+      <div class="field">
+        <label for="studentName">Full Name</label>
+        <input type="text" id="studentName" placeholder="e.g. Siti Rahayu">
+      </div>
+      <div class="field">
+        <label for="studentId">Student ID</label>
+        <input type="text" id="studentId" placeholder="e.g. 2401234567">
+      </div>
+      <div class="field group-row">
+        <label for="memberInput">Group Members (if this practice was done in a group)</label>
+        <div class="add-member-row">
+          <input type="text" id="memberInput" placeholder="Type a name and press Add">
+          <button type="button" class="btn-mini" id="addMemberBtn">Add</button>
+        </div>
+        <div class="chips" id="memberChips"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <button type="button" class="tab active" data-tab="m13">
+      <div class="tab-title">Meeting 13</div>
+      <div class="tab-sub" id="m13Progress">Opinion Essays &amp; Integration · 0/26</div>
+    </button>
+    <button type="button" class="tab" data-tab="m14">
+      <div class="tab-title">Meeting 14</div>
+      <div class="tab-sub" id="m14Progress">Peer Review &amp; Revision · 0/31</div>
+    </button>
+  </div>
+
+  <div id="panel-m13" class="tab-panel active"></div>
+  <div id="panel-m14" class="tab-panel"></div>
+
+</div>
+
+<div class="actionbar">
+  <div class="actionbar-inner">
+    <div class="save-status"><span class="save-dot"></span><span id="saveStatusText">Draft saved on this device</span></div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <span class="pending-note" id="pendingNote"></span>
+      <button type="button" class="submit-btn" id="submitBtn">Submit All My Work</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CONFIG — paste your Apps Script Web App URL below
+   ========================================================= */
+const CONFIG = {
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxwr6ggApR-gReFuog6CJ2fzM1Qond2JYmiP9EEco-5-kvWOqymTJIAQagc9UwRoD35/exec"
+};
+
+const STORAGE_KEY = "elle2208_m1314_submission_v1";
+const QUEUE_KEY = "elle2208_m1314_pending_queue_v1";
+
+/* =========================================================
+   FORM DEFINITIONS
+   ========================================================= */
+const FAIR_OPTS = ["", "Fair", "Straw Man"];
+const QUAD_OPTS = ["", "Global – Specific", "Global – Vague", "Local – Specific", "Local – Vague"];
+const GL_OPTS = ["", "Global", "Local"];
+
+const M13_STEPS = [
+  { id:"m13_s1", num:1, title:'Warm-Up: "Fair Fight or Straw Man?"', minutes:10,
+    intro:"Decide whether each sentence about banning phones in class is a fair counterargument or a straw man, then explain why in a phrase.",
+    fields:[
+      {key:"m13_s1_a_label", prompt:'A. "Students who defend having phones in class just want to waste time on social media."', type:"select", options:FAIR_OPTS},
+      {key:"m13_s1_a_reason", prompt:"Why?", type:"text"},
+      {key:"m13_s1_b_label", prompt:'B. "Some students argue that phones let them contact family quickly in an emergency."', type:"select", options:FAIR_OPTS},
+      {key:"m13_s1_b_reason", prompt:"Why?", type:"text"},
+      {key:"m13_s1_c_label", prompt:'C. "Certain students use approved apps on their phones for note-taking and reading digital textbooks."', type:"select", options:FAIR_OPTS},
+      {key:"m13_s1_c_reason", prompt:"Why?", type:"text"},
+    ]},
+  { id:"m13_s2", num:2, title:"Comprehension Check", minutes:15,
+    intro:"Part A — Fair or Straw Man? Part B — write a rebuttal.",
+    fields:[
+      {key:"m13_s2_parta1_label", prompt:'1. "People who oppose recycling programs just don\'t care about the planet."', type:"select", options:FAIR_OPTS},
+      {key:"m13_s2_parta1_reason", prompt:"Why?", type:"text"},
+      {key:"m13_s2_parta2_label", prompt:'2. "Some residents worry that mandatory recycling adds an inconvenient extra step to daily routines, especially in households without storage space for separate bins."', type:"select", options:FAIR_OPTS},
+      {key:"m13_s2_parta2_reason", prompt:"Why?", type:"text"},
+      {key:"m13_s2_partb_rebuttal", prompt:'Part B — Counterargument: "Some students believe part-time jobs distract from academic performance." Write a rebuttal that responds fairly, using one specific reason.', type:"textarea"},
+    ]},
+  { id:"m13_s3", num:3, title:"Concept Map Reflection", minutes:10,
+    intro:"A short reflection — there's no single right answer.",
+    fields:[
+      {key:"m13_s3_reflection", prompt:"Which single row is the biggest gap between your current draft and a full integrated argumentative essay?", type:"textarea"},
+    ]},
+  { id:"m13_s4", num:4, title:"Model Study: Annotated Counterargument-Rebuttal Paragraph", minutes:10,
+    intro:"Identify the exact word or phrase in the REBUTTAL sentence that directly answers the COUNTER concern.",
+    fields:[
+      {key:"m13_s4_underline", prompt:"Phrase you identified:", type:"text"},
+    ]},
+  { id:"m13_s6", num:6, title:"Guided Practice: Counterargument-Rebuttal Drills", minutes:20,
+    intro:"Write one counterargument and one rebuttal sentence for each thesis.",
+    fields:[
+      {key:"m13_s6_ca1", prompt:"1. Universities should require a foreign language for all majors — Counterargument:", type:"textarea"},
+      {key:"m13_s6_reb1", prompt:"Rebuttal:", type:"textarea"},
+      {key:"m13_s6_ca2", prompt:"2. Public libraries remain essential in the age of the internet — Counterargument:", type:"textarea"},
+      {key:"m13_s6_reb2", prompt:"Rebuttal:", type:"textarea"},
+    ]},
+  { id:"m13_s7", num:7, title:"Workshop: Full Essay Draft Planner", minutes:20, graded:"Graded · 3%",
+    intro:"Plan the counterargument-rebuttal paragraph and evidence integration for your essay draft, then transfer this into your actual essay.",
+    fields:[
+      {key:"m13_s7_counterargument", prompt:"Counterargument (fair statement of opposing view):", type:"textarea"},
+      {key:"m13_s7_rebuttal", prompt:"Rebuttal (specific response):", type:"textarea"},
+      {key:"m13_s7_evidence", prompt:"Evidence used + attribution phrase:", type:"textarea"},
+      {key:"m13_s7_placement", prompt:"Where evidence is placed in the essay:", type:"text"},
+    ]},
+  { id:"m13_s8", num:8, title:'Exit Ticket: "Counter, Rebut, Cite"', minutes:10,
+    intro:"Complete individually.",
+    fields:[
+      {key:"m13_s8_q1_rewrite", prompt:'Q1. Rewrite as a fair counterargument: "People who disagree with recycling programs simply don\'t care about the environment."', type:"textarea"},
+      {key:"m13_s8_q2_sentences", prompt:"Q2. Copy your counterargument and rebuttal sentences from today's draft.", type:"textarea"},
+      {key:"m13_s8_check1", prompt:"My counterargument states the opposing view fairly, not as a straw man.", type:"checkbox"},
+      {key:"m13_s8_check2", prompt:"My rebuttal gives a specific reason, not just a restatement of my thesis.", type:"checkbox"},
+      {key:"m13_s8_check3", prompt:"My integrated evidence includes an attribution phrase.", type:"checkbox"},
+    ]},
+];
+
+const M14_STEPS = [
+  { id:"m14_s1", num:1, title:'"Sort the Feedback" Warm-Up', minutes:10,
+    intro:"Sort each comment into a quadrant.",
+    fields:[
+      {key:"m14_s1_item1", prompt:'1. "This is great!"', type:"select", options:QUAD_OPTS},
+      {key:"m14_s1_item2", prompt:'2. "The thesis states three reasons, but body paragraph 2 only discusses one of them — consider adding the missing reason or revising the thesis."', type:"select", options:QUAD_OPTS},
+      {key:"m14_s1_item3", prompt:'3. "Check your grammar."', type:"select", options:QUAD_OPTS},
+      {key:"m14_s1_item4", prompt:'4. "In paragraph 3, sentence 2, \'their\' should be \'there.\'"', type:"select", options:QUAD_OPTS},
+      {key:"m14_s1_item5", prompt:'5. "Your argument needs more support."', type:"select", options:QUAD_OPTS},
+      {key:"m14_s1_item6", prompt:'6. "The word \'utilize\' in your second paragraph could be replaced with \'use\' for a more natural, less wordy tone."', type:"select", options:QUAD_OPTS},
+    ]},
+  { id:"m14_s2", num:2, title:"Comprehension Check", minutes:15,
+    intro:"Part A — Global or Local? Part B — rewrite vague feedback.",
+    fields:[
+      {key:"m14_s2_parta1_label", prompt:'1. "The thesis promises three reasons, but only two are developed in the body paragraphs."', type:"select", options:GL_OPTS},
+      {key:"m14_s2_parta2_label", prompt:'2. "There\'s a comma missing after the introductory phrase in sentence 2."', type:"select", options:GL_OPTS},
+      {key:"m14_s2_parta3_label", prompt:'3. "The counterargument is stated, but the rebuttal doesn\'t actually respond to it."', type:"select", options:GL_OPTS},
+      {key:"m14_s2_partb_rewrite", prompt:'Part B — Turn this into specific, actionable feedback: "The introduction is weak." Assume the thesis lacks a qualifier.', type:"textarea"},
+    ]},
+  { id:"m14_s4", num:4, title:"Model Study: Specific vs. Vague Feedback", minutes:10,
+    intro:"",
+    fields:[
+      {key:"m14_s4_sentence", prompt:"In one sentence, what makes specific feedback more useful than vague feedback?", type:"textarea"},
+    ]},
+  { id:"m14_s5", num:5, title:"Peer Review Round 1: Global Concerns", minutes:20,
+    intro:"Exchange drafts with a partner. Write one specific comment per row — no grammar comments in this round.",
+    fields:[
+      {key:"m14_partner1_name", prompt:"Partner's name (whose draft you reviewed):", type:"text"},
+      {key:"m14_s5_thesis", prompt:"Thesis: arguable, qualified, clear?", type:"textarea"},
+      {key:"m14_s5_body", prompt:"Body paragraphs: each supports thesis?", type:"textarea"},
+      {key:"m14_s5_evidence", prompt:"Evidence-analysis balance: analysis explains significance?", type:"textarea"},
+      {key:"m14_s5_counter", prompt:"Counterargument-rebuttal: fair and specific?", type:"textarea"},
+    ]},
+  { id:"m14_s6", num:6, title:"Peer Review Round 2: Local Concerns", minutes:15,
+    intro:"Circle three specific spots on the draft and note the fix beside each.",
+    fields:[
+      {key:"m14_partner2_name", prompt:"Partner's name (same or new):", type:"text"},
+      {key:"m14_s6_spot1", prompt:"Spot 1 + fix:", type:"text"},
+      {key:"m14_s6_spot2", prompt:"Spot 2 + fix:", type:"text"},
+      {key:"m14_s6_spot3", prompt:"Spot 3 + fix:", type:"text"},
+    ]},
+  { id:"m14_s7", num:7, title:"Individual Revision Plan", minutes:10, graded:"Graded · 5%",
+    intro:"Rank issues by importance, then revise one paragraph as evidence of the plan in action.",
+    fields:[
+      {key:"m14_s7_p1", prompt:"Priority 1 (Global) issue + planned fix:", type:"textarea"},
+      {key:"m14_s7_p2", prompt:"Priority 2 (Global) issue + planned fix:", type:"textarea"},
+      {key:"m14_s7_p3", prompt:"Priority 3 (Local) issue + planned fix:", type:"textarea"},
+      {key:"m14_s7_paragraph", prompt:"Paragraph selected for in-class revision (paste your revised paragraph):", type:"textarea"},
+    ]},
+  { id:"m14_s8", num:8, title:'Exit Ticket: "Before and After"', minutes:10,
+    intro:"",
+    fields:[
+      {key:"m14_s8_before", prompt:"Q1. Copy one sentence from your draft before revision:", type:"textarea"},
+      {key:"m14_s8_after", prompt:"The same sentence after revision:", type:"textarea"},
+      {key:"m14_s8_tier", prompt:"Which tier did this fix belong to?", type:"select", options:GL_OPTS},
+      {key:"m14_s8_check1", prompt:"I addressed at least one global issue before any local issue.", type:"checkbox"},
+      {key:"m14_s8_check2", prompt:"My revision plan ranks issues by importance, not by order in the essay.", type:"checkbox"},
+      {key:"m14_s8_check3", prompt:"At least one piece of feedback I gave a partner was specific, not vague.", type:"checkbox"},
+      {key:"m14_s8_reflection", prompt:"Q3. Which was harder today: giving specific feedback or receiving it? Why?", type:"textarea"},
+    ]},
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let formData = loadDraft();
+let saveTimer = null;
+
+function loadDraft(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : { studentName:"", studentId:"", groupMembers:[] };
+  }catch(e){ return { studentName:"", studentId:"", groupMembers:[] }; }
+}
+function saveDraft(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+  const statusEl = document.getElementById("saveStatusText");
+  statusEl.textContent = "Draft saved on this device — " + new Date().toLocaleTimeString();
+}
+function queueSubmission(payload){
+  const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+  q.push(payload);
+  localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
+  updatePendingNote();
+}
+function updatePendingNote(){
+  const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+  document.getElementById("pendingNote").textContent = q.length
+    ? `⏳ ${q.length} submission(s) waiting to sync`
+    : "";
+}
+
+/* =========================================================
+   RENDERING
+   ========================================================= */
+function renderStep(step){
+  const card = document.createElement("div");
+  card.className = "step";
+
+  const head = document.createElement("div");
+  head.className = "step-head";
+  head.innerHTML = `
+    <span class="step-num">STEP ${String(step.num).padStart(2,"0")}</span>
+    <span class="step-title">${step.title}</span>
+    ${step.graded ? `<span class="step-graded">${step.graded}</span>` : ""}
+    <span class="step-time">⏱ ${step.minutes} min</span>
+  `;
+  card.appendChild(head);
+
+  const body = document.createElement("div");
+  body.className = "step-body";
+  if(step.intro){
+    const introP = document.createElement("p");
+    introP.className = "step-intro";
+    introP.textContent = step.intro;
+    body.appendChild(introP);
+  }
+
+  step.fields.forEach(f => {
+    const q = document.createElement("div");
+    q.className = "q" + (f.type === "checkbox" ? " checkbox-row" : "");
+
+    if(f.type === "checkbox"){
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.id = f.key;
+      input.checked = formData[f.key] === "Yes";
+      input.addEventListener("change", () => onChange(f.key, input.checked ? "Yes" : "No"));
+      const label = document.createElement("label");
+      label.setAttribute("for", f.key);
+      label.textContent = f.prompt;
+      q.appendChild(input);
+      q.appendChild(label);
+    } else {
+      const label = document.createElement("label");
+      label.setAttribute("for", f.key);
+      label.textContent = f.prompt;
+      q.appendChild(label);
+
+      let input;
+      if(f.type === "textarea"){
+        input = document.createElement("textarea");
+      } else if(f.type === "select"){
+        input = document.createElement("select");
+        f.options.forEach(opt => {
+          const o = document.createElement("option");
+          o.value = opt;
+          o.textContent = opt === "" ? "— Select —" : opt;
+          input.appendChild(o);
+        });
+      } else {
+        input = document.createElement("input");
+        input.type = "text";
+      }
+      input.id = f.key;
+      input.value = formData[f.key] || "";
+      input.addEventListener("input", () => onChange(f.key, input.value));
+      if(f.type === "select") input.addEventListener("change", () => onChange(f.key, input.value));
+      q.appendChild(input);
+    }
+    body.appendChild(q);
+  });
+
+  card.appendChild(body);
+  return card;
+}
+
+function onChange(key, value){
+  formData[key] = value;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { saveDraft(); updateProgress(); }, 400);
+}
+
+function renderAll(){
+  const p13 = document.getElementById("panel-m13");
+  const p14 = document.getElementById("panel-m14");
+  p13.innerHTML = ""; p14.innerHTML = "";
+  M13_STEPS.forEach(s => p13.appendChild(renderStep(s)));
+  M14_STEPS.forEach(s => p14.appendChild(renderStep(s)));
+  updateProgress();
+}
+
+function allFieldKeys(steps){
+  return steps.flatMap(s => s.fields.map(f => f.key));
+}
+function updateProgress(){
+  const k13 = allFieldKeys(M13_STEPS);
+  const k14 = allFieldKeys(M14_STEPS);
+  const filled13 = k13.filter(k => formData[k] && formData[k] !== "").length;
+  const filled14 = k14.filter(k => formData[k] && formData[k] !== "").length;
+  document.getElementById("m13Progress").textContent = `Opinion Essays & Integration · ${filled13}/${k13.length}`;
+  document.getElementById("m14Progress").textContent = `Peer Review & Revision · ${filled14}/${k14.length}`;
+}
+
+/* =========================================================
+   STUDENT INFO + GROUP MEMBERS
+   ========================================================= */
+function renderChips(){
+  const wrap = document.getElementById("memberChips");
+  wrap.innerHTML = "";
+  (formData.groupMembers || []).forEach((name, idx) => {
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    chip.innerHTML = `${escapeHtml(name)} <button type="button" aria-label="Remove">×</button>`;
+    chip.querySelector("button").addEventListener("click", () => {
+      formData.groupMembers.splice(idx,1);
+      renderChips(); saveDraft();
+    });
+    wrap.appendChild(chip);
+  });
+}
+function escapeHtml(str){
+  const d = document.createElement("div");
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+document.getElementById("studentName").value = formData.studentName || "";
+document.getElementById("studentId").value = formData.studentId || "";
+document.getElementById("studentName").addEventListener("input", e => { formData.studentName = e.target.value; saveDraft(); });
+document.getElementById("studentId").addEventListener("input", e => { formData.studentId = e.target.value; saveDraft(); });
+
+document.getElementById("addMemberBtn").addEventListener("click", addMember);
+document.getElementById("memberInput").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); addMember(); } });
+function addMember(){
+  const input = document.getElementById("memberInput");
+  const name = input.value.trim();
+  if(!name) return;
+  formData.groupMembers = formData.groupMembers || [];
+  formData.groupMembers.push(name);
+  input.value = "";
+  renderChips();
+  saveDraft();
+}
+
+/* =========================================================
+   TABS
+   ========================================================= */
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById("panel-" + tab.dataset.tab).classList.add("active");
+  });
+});
+
+/* =========================================================
+   SUBMIT
+   ========================================================= */
+function showToast(msg, isError){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = "toast" + (isError ? " error" : "") + " show";
+  setTimeout(() => t.classList.remove("show"), 3800);
+}
+
+async function trySend(payload){
+  const res = await fetch(CONFIG.SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  const json = await res.json();
+  if(json.status !== "success") throw new Error(json.message || "Unknown error");
+  return json;
+}
+
+async function flushQueue(){
+  if(CONFIG.SCRIPT_URL.indexOf("PASTE_YOUR_WEB_APP_URL_HERE") !== -1) return;
+  let q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+  if(!q.length) return;
+  const remaining = [];
+  for(const item of q){
+    try{ await trySend(item); }
+    catch(e){ remaining.push(item); }
+  }
+  localStorage.setItem(QUEUE_KEY, JSON.stringify(remaining));
+  updatePendingNote();
+  if(remaining.length < q.length && remaining.length === 0){
+    showToast("Pending submissions synced to the spreadsheet.");
+  }
+}
+
+document.getElementById("submitBtn").addEventListener("click", async () => {
+  if(!formData.studentName || !formData.studentId){
+    showToast("Please enter your name and student ID before submitting.", true);
+    return;
+  }
+  if(!confirm("Submit your work now? You can still edit and resubmit later if your lecturer allows it.")) return;
+
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "Submitting…";
+
+  const payload = Object.assign({}, formData, {
+    groupMembers: (formData.groupMembers || []).join(", ")
+  });
+
+  const placeholderConfigured = CONFIG.SCRIPT_URL.indexOf("PASTE_YOUR_WEB_APP_URL_HERE") !== -1;
+
+  if(placeholderConfigured){
+    queueSubmission(payload);
+    showToast("Saved on this device for now. Ask your teacher to finish connecting the spreadsheet.", true);
+  } else {
+    try{
+      await trySend(payload);
+      showToast("Submitted! Saved to the class spreadsheet — your lecturer will check it manually.");
+      await flushQueue();
+    }catch(err){
+      queueSubmission(payload);
+      showToast("No connection right now — your work is saved and will sync automatically.", true);
+    }
+  }
+
+  btn.disabled = false;
+  btn.textContent = "Submit All My Work";
+});
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function init(){
+  if(CONFIG.SCRIPT_URL.indexOf("PASTE_YOUR_WEB_APP_URL_HERE") !== -1){
+    document.getElementById("setupBanner").classList.add("show");
+  }
+  renderChips();
+  renderAll();
+  updatePendingNote();
+  window.addEventListener("online", flushQueue);
+  flushQueue();
+}
+init();
+</script>
+</body>
+</html>
